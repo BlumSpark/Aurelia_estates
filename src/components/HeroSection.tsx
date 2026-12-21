@@ -198,8 +198,8 @@ export function HeroSection({ onNavigate, reducedMotion }: HeroSectionProps) {
       <div className="relative z-10 mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-10">
         <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2.5">
           {/* Camera Angle Presets */}
-          <div className="glass-panel inline-flex flex-wrap items-center gap-1 rounded-full p-1">
-            <span className="inline-flex items-center gap-1.5 px-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#6d6153]">
+          <div className="glass-panel inline-flex w-full flex-wrap items-center justify-between gap-1 rounded-2xl p-1 sm:w-auto sm:justify-start sm:rounded-full">
+            <span className="inline-flex items-center gap-1.5 px-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#6d6153] sm:px-2.5">
               <Camera className="h-3.5 w-3.5 text-[#b68425]" />
               <span className="hidden sm:inline">View</span>
             </span>
@@ -210,7 +210,7 @@ export function HeroSection({ onNavigate, reducedMotion }: HeroSectionProps) {
                   key={cam.id}
                   type="button"
                   onClick={() => setCameraPreset(cam.id)}
-                  className={`min-h-[38px] rounded-full px-3 py-1 text-[11px] font-semibold tracking-wide transition-all duration-300 ${
+                  className={`min-h-[38px] rounded-xl px-2.5 py-1 text-[11px] font-semibold tracking-wide transition-all duration-300 sm:rounded-full sm:px-3 ${
                     active
                       ? 'border border-[#b68425]/45 bg-[#b68425]/15 text-[#8e6314]'
                       : 'text-[#574d42] hover:text-[#1c1713]'
@@ -223,7 +223,7 @@ export function HeroSection({ onNavigate, reducedMotion }: HeroSectionProps) {
           </div>
 
           {/* Day / Dusk / Night Toggle & Orbit Controls */}
-          <div className="glass-panel inline-flex flex-wrap items-center gap-1 rounded-full p-1">
+          <div className="glass-panel inline-flex w-full flex-wrap items-center justify-between gap-1 rounded-2xl p-1 sm:w-auto sm:justify-start sm:rounded-full">
             {MOOD_OPTIONS.map((opt) => {
               const Icon = opt.icon;
               const active = mood === opt.id;

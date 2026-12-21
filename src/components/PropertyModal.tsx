@@ -118,7 +118,7 @@ export function PropertyModal({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Cover Photo / Project Gallery / Interactive 3D Model Segmented Toggle */}
-        <div className="absolute left-4 top-4 z-20 inline-flex flex-wrap items-center gap-1 rounded-full border border-white/25 bg-[#1c1713]/75 p-1 backdrop-blur-md">
+        <div className="absolute left-4 top-4 z-20 inline-flex flex-wrap items-center gap-1 rounded-2xl border border-white/25 bg-[#1c1713]/75 p-1 backdrop-blur-md sm:rounded-full">
           <button
             type="button"
             onClick={() => setViewTab('photo')}

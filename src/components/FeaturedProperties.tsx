@@ -88,7 +88,7 @@ export function FeaturedProperties({
           </div>
 
           <div
-            className="glass-panel inline-flex flex-wrap items-center gap-1.5 self-start rounded-full p-1.5 lg:self-end"
+            className="glass-panel grid w-full grid-cols-2 gap-1.5 rounded-2xl p-1.5 sm:inline-flex sm:w-auto sm:flex-nowrap sm:items-center sm:rounded-full lg:self-end"
             role="tablist"
             aria-label="Filter properties by architectural style"
           >
@@ -101,7 +101,7 @@ export function FeaturedProperties({
                   role="tab"
                   aria-selected={active}
                   onClick={() => handleSelectCategory(category)}
-                  className={`min-h-[42px] rounded-full px-4 py-2 text-xs font-semibold tracking-wider transition-all duration-300 ${
+                  className={`min-h-[44px] w-full rounded-xl px-3 py-2 text-center text-xs font-semibold tracking-wider transition-all duration-300 sm:w-auto sm:whitespace-nowrap sm:rounded-full sm:px-4 ${
                     active
                       ? 'bg-[#b68425] text-[#fffdf9] shadow-sm'
                       : 'text-[#574d42] hover:text-[#1c1713]'
