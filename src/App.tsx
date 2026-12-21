@@ -152,7 +152,7 @@ export function App() {
   };
 
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-[#09090b] text-[#f5f2eb] selection:bg-[#d4af37]/30">
+    <div className="relative min-h-screen overflow-x-clip bg-[#f7f3eb] text-[#1c1713] selection:bg-[#b68425]/25">
       <CustomCursor />
 
       <Navbar

@@ -92,25 +92,25 @@ export function ContactSection({
   return (
     <section
       id="contact"
-      className="relative overflow-hidden border-t border-white/10 bg-[#09090b] py-20 sm:py-24 lg:py-32"
+      className="relative overflow-hidden border-t border-[#1c1713]/10 bg-[#efe8dc] py-12 sm:py-16 lg:py-20"
     >
-      <div className="pointer-events-none absolute inset-0 bg-arch-grid opacity-45" />
+      <div className="pointer-events-none absolute inset-0 bg-arch-grid opacity-60" />
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
+      <div className="relative mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Left Column */}
-          <div className="space-y-8 lg:col-span-5">
-            <div data-heading-parallax className="space-y-4">
+          <div className="space-y-6 lg:col-span-5">
+            <div data-heading-parallax className="space-y-3">
               <div className="inline-flex items-center gap-3">
-                <span className="h-[1px] w-8 bg-[#d4af37]" />
-                <span className="text-xs font-semibold uppercase tracking-[0.24em] text-[#d4af37]">
+                <span className="h-[1px] w-8 bg-[#b68425]" />
+                <span className="text-xs font-semibold uppercase tracking-[0.24em] text-[#9a6b16]">
                   Private Concierge
                 </span>
               </div>
-              <h2 className="font-serif-display text-4xl font-medium leading-[1.08] tracking-tight text-[#f5f2eb] sm:text-5xl">
-                Arrange a Private <span className="italic text-[#ebd38d]">Viewing</span>
+              <h2 className="font-serif-display text-4xl font-medium leading-[1.08] tracking-tight text-[#1c1713] sm:text-5xl">
+                Arrange a Private <span className="italic text-[#9a6b16]">Viewing</span>
               </h2>
-              <p className="text-base leading-relaxed text-[#a1a1aa]">
+              <p className="text-base leading-relaxed text-[#574d42]">
                 Connect directly with our senior architectural advisors for private
                 on-site tours, helicopter transfers, or live 3D virtual walkthroughs.
               </p>
@@ -118,23 +118,23 @@ export function ContactSection({
 
             <div
               data-reveal
-              className="space-y-4 rounded-2xl border border-white/10 bg-[#111116]/90 p-6 sm:p-7"
+              className="space-y-4 rounded-2xl border border-[#1c1713]/10 bg-[#fffdf9] p-5 shadow-[0_14px_38px_rgba(28,23,19,0.06)] sm:p-6"
             >
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
-                <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#d4af37]">
-                  <Globe2 className="h-4 w-4" />
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1c1713]/10 pb-3.5">
+                <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#9a6b16]">
+                  <Globe2 className="h-4 w-4 text-[#b68425]" />
                   <span>Indian Ateliers</span>
                 </span>
-                <div className="flex items-center gap-1 rounded-full border border-white/10 bg-[#09090b] p-1">
+                <div className="flex items-center gap-1 rounded-full border border-[#1c1713]/10 bg-[#f5efe4] p-1">
                   {GLOBAL_OFFICES.map((item, idx) => (
                     <button
                       key={item.city}
                       type="button"
                       onClick={() => setOfficeIdx(idx)}
-                      className={`min-h-[38px] rounded-full px-3 py-1 text-[11px] font-semibold transition-colors ${
+                      className={`min-h-[36px] rounded-full px-3 py-1 text-[11px] font-semibold transition-colors ${
                         officeIdx === idx
-                          ? 'bg-[#d4af37] text-[#09090b]'
-                          : 'text-[#a1a1aa] hover:text-[#f5f2eb]'
+                          ? 'bg-[#b68425] text-[#fffdf9]'
+                          : 'text-[#574d42] hover:text-[#1c1713]'
                       }`}
                     >
                       {item.city}
@@ -143,38 +143,38 @@ export function ContactSection({
                 </div>
               </div>
 
-              <div className="space-y-4 pt-1">
+              <div className="space-y-3.5 pt-1">
                 <div>
-                  <span className="text-[11px] uppercase tracking-[0.2em] text-[#71717a]">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#7a6d5e]">
                     {office.region}
                   </span>
-                  <h3 className="font-serif-display mt-0.5 text-2xl font-medium text-[#f5f2eb]">
+                  <h3 className="font-serif-display mt-0.5 text-2xl font-medium text-[#1c1713]">
                     Aurelia {office.city}
                   </h3>
                 </div>
 
-                <div className="space-y-3 text-sm text-[#c4c4cc]">
+                <div className="space-y-2.5 text-sm text-[#4f453a]">
                   <div className="flex items-start gap-3">
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#d4af37]" />
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#b68425]" />
                     <span>{office.address}</span>
                   </div>
                   <div className="flex items-center gap-3">
-                    <Phone className="h-4 w-4 shrink-0 text-[#d4af37]" />
+                    <Phone className="h-4 w-4 shrink-0 text-[#b68425]" />
                     <a
                       href={`tel:${office.phone.replace(/\s+/g, '')}`}
-                      className="link-hover min-h-[36px] tabular-nums"
+                      className="link-hover min-h-[34px] tabular-nums"
                     >
                       {office.phone}
                     </a>
                   </div>
                   <div className="flex items-center gap-3">
-                    <Mail className="h-4 w-4 shrink-0 text-[#d4af37]" />
-                    <a href={`mailto:${office.email}`} className="link-hover min-h-[36px]">
+                    <Mail className="h-4 w-4 shrink-0 text-[#b68425]" />
+                    <a href={`mailto:${office.email}`} className="link-hover min-h-[34px]">
                       {office.email}
                     </a>
                   </div>
                   <div className="flex items-center gap-3">
-                    <Clock className="h-4 w-4 shrink-0 text-[#d4af37]" />
+                    <Clock className="h-4 w-4 shrink-0 text-[#b68425]" />
                     <span>{office.hours}</span>
                   </div>
                 </div>
@@ -184,23 +184,23 @@ export function ContactSection({
 
           {/* Right Column: Database-Connected Enquiry Form */}
           <div data-reveal className="lg:col-span-7">
-            <div className="rounded-2xl border border-white/12 bg-[#111116] p-6 shadow-[0_28px_80px_rgba(0,0,0,0.55)] sm:p-9">
+            <div className="rounded-2xl border border-[#1c1713]/12 bg-[#fffdf9] p-6 shadow-[0_22px_60px_rgba(28,23,19,0.09)] sm:p-8">
               {submittedRef ? (
-                <div className="flex flex-col items-center justify-center py-12 text-center">
-                  <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-full border border-[#d4af37]/40 bg-[#d4af37]/15 text-[#ebd38d]">
+                <div className="flex flex-col items-center justify-center py-10 text-center">
+                  <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full border border-[#b68425]/40 bg-[#fbf4e4] text-[#9a6b16]">
                     <CheckCircle2 className="h-8 w-8" />
                   </div>
-                  <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#d4af37]">
+                  <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#9a6b16]">
                     Saved to Database · {submittedRef}
                   </span>
-                  <h3 className="font-serif-display mt-2 text-3xl font-medium text-[#f5f2eb]">
+                  <h3 className="font-serif-display mt-2 text-3xl font-medium text-[#1c1713]">
                     Your Private Advisor Will Contact You Shortly
                   </h3>
-                  <p className="mt-3 max-w-md text-sm leading-relaxed text-[#a1a1aa]">
-                    Thank you, <span className="font-medium text-[#f5f2eb]">{name}</span>.
+                  <p className="mt-3 max-w-md text-sm leading-relaxed text-[#574d42]">
+                    Thank you, <span className="font-semibold text-[#1c1713]">{name}</span>.
                     Your confidential dossier request for{' '}
-                    <span className="text-[#ebd38d]">{interest}</span> via{' '}
-                    <span className="text-[#f5f2eb]">
+                    <span className="font-semibold text-[#9a6b16]">{interest}</span> via{' '}
+                    <span className="font-medium text-[#1c1713]">
                       {viewingMode === 'in-person'
                         ? 'In-Person Private Tour'
                         : 'Live 3D Architectural Walkthrough'}
@@ -216,37 +216,37 @@ export function ContactSection({
                       setPhone('');
                       setMessage('');
                     }}
-                    className="btn-sweep mt-8 min-h-[44px] rounded-full border border-[#d4af37]/50 px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#ebd38d]"
+                    className="btn-sweep mt-7 min-h-[44px] rounded-full border border-[#b68425]/55 px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#9a6b16]"
                   >
                     <span>Submit Another Enquiry</span>
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-6" noValidate>
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-5">
+                <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1c1713]/10 pb-4">
                     <div>
-                      <h3 className="font-serif-display text-2xl font-medium text-[#f5f2eb]">
+                      <h3 className="font-serif-display text-2xl font-medium text-[#1c1713]">
                         Confidential Dossier &amp; Viewing Request
                       </h3>
-                      <p className="mt-0.5 text-xs text-[#a1a1aa]">
+                      <p className="mt-0.5 text-xs text-[#6d6153]">
                         Direct response within 2 business hours · Discretion guaranteed
                       </p>
                     </div>
-                    <Sparkles className="h-5 w-5 text-[#d4af37]" />
+                    <Sparkles className="h-5 w-5 text-[#b68425]" />
                   </div>
 
                   <div className="space-y-2">
-                    <span className="block text-xs font-medium uppercase tracking-[0.16em] text-[#a1a1aa]">
+                    <span className="block text-xs font-semibold uppercase tracking-[0.16em] text-[#574d42]">
                       Preferred Experience
                     </span>
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                       <button
                         type="button"
                         onClick={() => setViewingMode('in-person')}
-                        className={`min-h-[46px] rounded-xl border px-4 py-3 text-left text-xs font-semibold tracking-wide transition-all ${
+                        className={`min-h-[44px] rounded-xl border px-4 py-2.5 text-left text-xs font-semibold tracking-wide transition-all ${
                           viewingMode === 'in-person'
-                            ? 'border-[#d4af37] bg-[#d4af37]/12 text-[#ebd38d]'
-                            : 'border-white/10 bg-[#09090b]/60 text-[#a1a1aa] hover:border-white/25'
+                            ? 'border-[#b68425] bg-[#fbf4e4] text-[#8e6314]'
+                            : 'border-[#1c1713]/12 bg-[#f5efe4] text-[#574d42] hover:border-[#b68425]/45'
                         }`}
                       >
                         In-Person Private Estate Tour
@@ -254,10 +254,10 @@ export function ContactSection({
                       <button
                         type="button"
                         onClick={() => setViewingMode('virtual-3d')}
-                        className={`min-h-[46px] rounded-xl border px-4 py-3 text-left text-xs font-semibold tracking-wide transition-all ${
+                        className={`min-h-[44px] rounded-xl border px-4 py-2.5 text-left text-xs font-semibold tracking-wide transition-all ${
                           viewingMode === 'virtual-3d'
-                            ? 'border-[#d4af37] bg-[#d4af37]/12 text-[#ebd38d]'
-                            : 'border-white/10 bg-[#09090b]/60 text-[#a1a1aa] hover:border-white/25'
+                            ? 'border-[#b68425] bg-[#fbf4e4] text-[#8e6314]'
+                            : 'border-[#1c1713]/12 bg-[#f5efe4] text-[#574d42] hover:border-[#b68425]/45'
                         }`}
                       >
                         Guided 3D Virtual Walkthrough
@@ -265,11 +265,11 @@ export function ContactSection({
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                    <div className="space-y-2">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div className="space-y-1.5">
                       <label
                         htmlFor="contact-name"
-                        className="block text-xs font-medium uppercase tracking-[0.16em] text-[#a1a1aa]"
+                        className="block text-xs font-semibold uppercase tracking-[0.16em] text-[#574d42]"
                       >
                         Full Name *
                       </label>
@@ -279,14 +279,14 @@ export function ContactSection({
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Aarav Malhotra"
-                        className="min-h-[46px] w-full rounded-xl border border-white/12 bg-[#09090b] px-4 py-3 text-base text-[#f5f2eb] placeholder-[#52525b] transition-colors focus:border-[#d4af37] focus:outline-none sm:text-sm"
+                        className="min-h-[44px] w-full rounded-xl border border-[#1c1713]/15 bg-[#f7f3eb] px-4 py-2.5 text-base text-[#1c1713] placeholder-[#94887a] transition-colors focus:border-[#b68425] focus:bg-[#fffdf9] focus:outline-none sm:text-sm"
                       />
                     </div>
 
-                    <div className="space-y-2">
+                    <div className="space-y-1.5">
                       <label
                         htmlFor="contact-email"
-                        className="block text-xs font-medium uppercase tracking-[0.16em] text-[#a1a1aa]"
+                        className="block text-xs font-semibold uppercase tracking-[0.16em] text-[#574d42]"
                       >
                         Private Email *
                       </label>
@@ -296,16 +296,16 @@ export function ContactSection({
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="aarav@privateoffice.in"
-                        className="min-h-[46px] w-full rounded-xl border border-white/12 bg-[#09090b] px-4 py-3 text-base text-[#f5f2eb] placeholder-[#52525b] transition-colors focus:border-[#d4af37] focus:outline-none sm:text-sm"
+                        className="min-h-[44px] w-full rounded-xl border border-[#1c1713]/15 bg-[#f7f3eb] px-4 py-2.5 text-base text-[#1c1713] placeholder-[#94887a] transition-colors focus:border-[#b68425] focus:bg-[#fffdf9] focus:outline-none sm:text-sm"
                       />
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                    <div className="space-y-2">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div className="space-y-1.5">
                       <label
                         htmlFor="contact-phone"
-                        className="block text-xs font-medium uppercase tracking-[0.16em] text-[#a1a1aa]"
+                        className="block text-xs font-semibold uppercase tracking-[0.16em] text-[#574d42]"
                       >
                         Telephone (Optional)
                       </label>
@@ -315,14 +315,14 @@ export function ContactSection({
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="+91 98200 00000"
-                        className="min-h-[46px] w-full rounded-xl border border-white/12 bg-[#09090b] px-4 py-3 text-base text-[#f5f2eb] placeholder-[#52525b] transition-colors focus:border-[#d4af37] focus:outline-none sm:text-sm"
+                        className="min-h-[44px] w-full rounded-xl border border-[#1c1713]/15 bg-[#f7f3eb] px-4 py-2.5 text-base text-[#1c1713] placeholder-[#94887a] transition-colors focus:border-[#b68425] focus:bg-[#fffdf9] focus:outline-none sm:text-sm"
                       />
                     </div>
 
-                    <div className="space-y-2">
+                    <div className="space-y-1.5">
                       <label
                         htmlFor="contact-residence"
-                        className="block text-xs font-medium uppercase tracking-[0.16em] text-[#a1a1aa]"
+                        className="block text-xs font-semibold uppercase tracking-[0.16em] text-[#574d42]"
                       >
                         Residence of Interest
                       </label>
@@ -330,7 +330,7 @@ export function ContactSection({
                         id="contact-residence"
                         value={interest}
                         onChange={(e) => setInterest(e.target.value)}
-                        className="min-h-[46px] w-full rounded-xl border border-white/12 bg-[#09090b] px-4 py-3 text-base text-[#f5f2eb] transition-colors focus:border-[#d4af37] focus:outline-none sm:text-sm"
+                        className="min-h-[44px] w-full rounded-xl border border-[#1c1713]/15 bg-[#f7f3eb] px-4 py-2.5 text-base text-[#1c1713] transition-colors focus:border-[#b68425] focus:bg-[#fffdf9] focus:outline-none sm:text-sm"
                       >
                         {projects.map((prop) => (
                           <option key={prop.id} value={prop.title}>
@@ -344,10 +344,10 @@ export function ContactSection({
                     </div>
                   </div>
 
-                  <div className="space-y-2">
+                  <div className="space-y-1.5">
                     <label
                       htmlFor="contact-message"
-                      className="block text-xs font-medium uppercase tracking-[0.16em] text-[#a1a1aa]"
+                      className="block text-xs font-semibold uppercase tracking-[0.16em] text-[#574d42]"
                     >
                       Bespoke Requirements
                     </label>
@@ -357,14 +357,14 @@ export function ContactSection({
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="Preferred viewing dates, helipad arrival, or architectural specifications..."
-                      className="w-full resize-none rounded-xl border border-white/12 bg-[#09090b] px-4 py-3.5 text-base text-[#f5f2eb] placeholder-[#52525b] transition-colors focus:border-[#d4af37] focus:outline-none sm:text-sm"
+                      className="w-full resize-none rounded-xl border border-[#1c1713]/15 bg-[#f7f3eb] px-4 py-3 text-base text-[#1c1713] placeholder-[#94887a] transition-colors focus:border-[#b68425] focus:bg-[#fffdf9] focus:outline-none sm:text-sm"
                     />
                   </div>
 
                   {error && (
                     <p
                       role="alert"
-                      className="rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-2.5 text-xs font-medium text-red-300"
+                      className="rounded-lg border border-red-500/35 bg-red-50 px-4 py-2.5 text-xs font-medium text-red-700"
                     >
                       {error}
                     </p>
@@ -374,7 +374,7 @@ export function ContactSection({
                     type="submit"
                     disabled={submitting}
                     data-magnetic
-                    className="btn-sweep btn-sweep-gold flex min-h-[50px] w-full items-center justify-center gap-2.5 rounded-full bg-[#d4af37] px-8 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-[#09090b] shadow-[0_12px_32px_rgba(212,175,55,0.28)] disabled:opacity-60"
+                    className="btn-sweep btn-sweep-gold flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-full bg-[#b68425] px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#fffdf9] shadow-[0_12px_30px_rgba(182,132,37,0.28)] disabled:opacity-60"
                   >
                     {submitting ? (
                       <>

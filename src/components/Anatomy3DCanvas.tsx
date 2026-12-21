@@ -111,12 +111,12 @@ export function Anatomy3DCanvas({
       return m;
     };
 
-    scene.add(new THREE.AmbientLight(0x3a3d4d, 1.25));
-    const keyLight = new THREE.DirectionalLight(0xffdfb0, 2.4);
+    scene.add(new THREE.AmbientLight(0xf6efe2, 1.45));
+    const keyLight = new THREE.DirectionalLight(0xffe8c2, 2.5);
     keyLight.position.set(7, 10, 7);
     scene.add(keyLight);
 
-    const fillLight = new THREE.DirectionalLight(0x6384cc, 1.45);
+    const fillLight = new THREE.DirectionalLight(0xa3bddf, 1.35);
     fillLight.position.set(-8, 4, -6);
     scene.add(fillLight);
 
@@ -190,14 +190,14 @@ export function Anatomy3DCanvas({
     );
     const xrayGoldMat = trackMat(
       new THREE.MeshBasicMaterial({
-        color: 0xd4af37,
+        color: 0x9a6b16,
         transparent: true,
-        opacity: 0.32,
+        opacity: 0.36,
         depthWrite: false,
       })
     );
     const wireEdgeMat = trackMat(
-      new THREE.LineBasicMaterial({ color: 0xd4af37, transparent: true, opacity: 0.22 })
+      new THREE.LineBasicMaterial({ color: 0x8e6314, transparent: true, opacity: 0.35 })
     );
 
     const meshPairs: { mesh: THREE.Mesh; solid: THREE.Material; xray: THREE.Material }[] = [];
@@ -282,10 +282,10 @@ export function Anatomy3DCanvas({
       modelGroup.add(new THREE.Line(lineGeo, guideMat));
     }
 
-    const gridHelper = new THREE.GridHelper(10, 20, 0xd4af37, 0x262632);
+    const gridHelper = new THREE.GridHelper(10, 20, 0xb68425, 0xc9bca6);
     gridHelper.position.y = -0.82;
     (gridHelper.material as THREE.Material).transparent = true;
-    (gridHelper.material as THREE.Material).opacity = 0.25;
+    (gridHelper.material as THREE.Material).opacity = 0.42;
     modelGroup.add(gridHelper);
 
     const baseRing = new THREE.Mesh(
@@ -488,11 +488,11 @@ export function Anatomy3DCanvas({
 
   if (webglError) {
     return (
-      <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-[#111116]">
+      <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-2xl border border-[#1c1713]/10 bg-[#efe8dc]">
         <img
           src="images/sculptural-atrium.jpg"
           alt="Architectural Sanctuary"
-          className="h-full w-full object-cover opacity-80"
+          className="h-full w-full object-cover opacity-90"
         />
       </div>
     );
@@ -521,8 +521,8 @@ export function Anatomy3DCanvas({
               aria-label={`Inspect ${pin.title}`}
               className={`absolute left-0 top-0 flex h-8 min-w-[32px] items-center justify-center gap-1.5 rounded-full px-2.5 text-[11px] font-semibold tracking-wider transition-[background-color,color,border-color,box-shadow] duration-200 sm:h-9 sm:px-3 ${
                 isActive
-                  ? 'z-20 bg-[#d4af37] text-[#09090b] shadow-[0_0_24px_rgba(212,175,55,0.6)]'
-                  : 'z-10 hotspot-pulse border border-[#d4af37]/60 bg-[#09090b]/85 text-[#f5f2eb] hover:border-[#d4af37]'
+                  ? 'z-20 bg-[#b68425] text-[#fffdf9] shadow-[0_6px_20px_rgba(182,132,37,0.45)]'
+                  : 'z-10 hotspot-pulse border border-[#b68425]/60 bg-[#fffdf9]/92 text-[#1c1713] shadow-sm hover:border-[#b68425]'
               }`}
             >
               <span className="tabular-nums">{pin.code}</span>

@@ -3,17 +3,17 @@
 @theme {
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --color-obsidian: #09090b;
-  --color-obsidian-elevated: #111116;
-  --color-gold: #d4af37;
-  --color-gold-light: #ebd38d;
-  --color-alabaster: #f5f2eb;
+  --color-obsidian: #f7f3eb;
+  --color-obsidian-elevated: #fffdf9;
+  --color-gold: #b68425;
+  --color-gold-light: #d4a64a;
+  --color-alabaster: #1c1713;
 }
 
 @layer base {
   html {
-    background-color: #09090b;
-    color: #f5f2eb;
+    background-color: #f7f3eb;
+    color: #1c1713;
     font-family: var(--font-sans);
     scroll-behavior: auto;
     -webkit-tap-highlight-color: transparent;
@@ -21,7 +21,7 @@
 
   body {
     overflow-x: hidden;
-    background-color: #09090b;
+    background-color: #f7f3eb;
   }
 
   [hidden] {
@@ -33,16 +33,16 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: #09090b;
+    background: #efe8dc;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: rgba(212, 175, 55, 0.25);
+    background: rgba(182, 132, 37, 0.35);
     border-radius: 9999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(212, 175, 55, 0.5);
+    background: rgba(182, 132, 37, 0.6);
   }
 }
 
@@ -55,25 +55,26 @@
 }
 
 .glass-panel {
-  background: rgba(17, 17, 22, 0.82);
+  background: rgba(255, 253, 249, 0.86);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(28, 23, 19, 0.1);
+  box-shadow: 0 12px 32px rgba(28, 23, 19, 0.06);
 }
 
 @media (min-width: 768px) {
   .glass-panel {
-    background: rgba(17, 17, 22, 0.72);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    background: rgba(255, 253, 249, 0.78);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
   }
 }
 
 .glass-gold {
-  background: linear-gradient(135deg, rgba(212, 175, 55, 0.14), rgba(17, 17, 22, 0.82));
+  background: linear-gradient(135deg, rgba(255, 250, 238, 0.94), rgba(244, 232, 206, 0.88));
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(212, 175, 55, 0.28);
+  border: 1px solid rgba(182, 132, 37, 0.36);
 }
 
 /* Hardware compositing helpers for silky 60fps iOS/Android transitions */
@@ -91,14 +92,14 @@
    ========================================================= */
 .marquee-outline {
   color: transparent;
-  -webkit-text-stroke: 1px rgba(245, 242, 235, 0.34);
+  -webkit-text-stroke: 1px rgba(28, 23, 19, 0.24);
 }
 
 /* =========================================================
    TEXT EFFECT 6: Focus-on-Scroll Text (.on added via ScrollTrigger)
    ========================================================= */
 .focus-block {
-  opacity: 0.38;
+  opacity: 0.45;
   transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.4s ease,
     background-color 0.4s ease;
@@ -131,7 +132,7 @@
   right: 0;
   bottom: -2px;
   height: 1px;
-  background-color: #d4af37;
+  background-color: #b68425;
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform 0.3s ease;
@@ -139,7 +140,7 @@
 
 .link-hover:hover,
 .link-hover.is-active {
-  color: #ebd38d;
+  color: #9a6b16;
   letter-spacing: 0.02em;
 }
 
@@ -164,7 +165,7 @@
   position: absolute;
   inset: 0;
   z-index: 0;
-  background-color: #d4af37;
+  background-color: #b68425;
   transform: translateY(102%);
   transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -175,18 +176,18 @@
 }
 
 .btn-sweep:hover {
-  color: #09090b;
-  border-color: #d4af37;
-  box-shadow: 0 14px 36px -10px rgba(212, 175, 55, 0.38);
+  color: #fffdf9;
+  border-color: #b68425;
+  box-shadow: 0 14px 32px -10px rgba(182, 132, 37, 0.34);
 }
 
 .btn-sweep:hover::before {
   transform: translateY(0%);
 }
 
-/* Solid gold buttons sweep with bright champagne highlight */
+/* Solid gold buttons sweep with rich bronze highlight */
 .btn-sweep-gold::before {
-  background-color: #ebd38d;
+  background-color: #9a6b16;
 }
 
 /* =========================================================
@@ -216,7 +217,7 @@
   width: 14px;
   height: 14px;
   border-radius: 9999px;
-  background-color: #ebd38d;
+  background-color: #d4a64a;
   border: 1.5px solid transparent;
   mix-blend-mode: difference;
   pointer-events: none;
@@ -228,15 +229,15 @@
 
 .custom-cursor.is-expanded {
   background-color: transparent;
-  border-color: #ebd38d;
+  border-color: #d4a64a;
 }
 
 /* Architectural Grid & Hotspot Pulse */
 .bg-arch-grid {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 72px 72px;
+    linear-gradient(to right, rgba(28, 23, 19, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(28, 23, 19, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
 
 @keyframes hotspotPulse {

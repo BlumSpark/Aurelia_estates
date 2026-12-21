@@ -21,7 +21,7 @@ export function OutlineMarquee() {
   return (
     <div
       aria-hidden="true"
-      className="relative overflow-hidden border-t border-white/10 bg-[#09090b] py-10 sm:py-14 select-none"
+      className="relative overflow-hidden border-t border-[#1c1713]/10 bg-[#efe8dc] py-6 sm:py-8 select-none"
     >
       <div
         data-marquee-track
@@ -32,8 +32,8 @@ export function OutlineMarquee() {
           return (
             <span
               key={`${word}-${idx}`}
-              className={`font-serif-display text-5xl font-semibold tracking-[0.06em] uppercase sm:text-7xl lg:text-8xl ${
-                isSolid ? 'text-[#ebd38d]' : 'marquee-outline'
+              className={`font-serif-display text-4xl font-semibold tracking-[0.06em] uppercase sm:text-6xl lg:text-7xl ${
+                isSolid ? 'text-[#b68425]' : 'marquee-outline'
               }`}
             >
               {word}

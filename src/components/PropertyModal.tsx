@@ -106,7 +106,7 @@ export function PropertyModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#09090b]/85 p-4 backdrop-blur-xl sm:p-6"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#1c1713]/75 p-4 backdrop-blur-xl sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="property-modal-title"
@@ -114,18 +114,18 @@ export function PropertyModal({
     >
       <div
         data-lenis-prevent
-        className="relative max-h-[90dvh] w-full max-w-4xl overflow-y-auto overscroll-contain rounded-2xl border border-white/15 bg-[#111116] shadow-[0_32px_100px_rgba(0,0,0,0.8)]"
+        className="relative max-h-[90dvh] w-full max-w-4xl overflow-y-auto overscroll-contain rounded-2xl border border-[#1c1713]/15 bg-[#fffdf9] shadow-[0_32px_100px_rgba(28,23,19,0.35)]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Cover Photo / Project Gallery / Interactive 3D Model Segmented Toggle */}
-        <div className="absolute left-4 top-4 z-20 inline-flex flex-wrap items-center gap-1 rounded-full border border-white/15 bg-[#09090b]/85 p-1 backdrop-blur-md">
+        <div className="absolute left-4 top-4 z-20 inline-flex flex-wrap items-center gap-1 rounded-full border border-white/25 bg-[#1c1713]/75 p-1 backdrop-blur-md">
           <button
             type="button"
             onClick={() => setViewTab('photo')}
             className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider transition-colors ${
               viewTab === 'photo'
-                ? 'bg-[#d4af37] text-[#09090b]'
-                : 'text-[#c4c4cc] hover:text-[#f5f2eb]'
+                ? 'bg-[#b68425] text-[#fffdf9]'
+                : 'text-[#ece6dc] hover:text-white'
             }`}
           >
             <Camera className="h-3.5 w-3.5" />
@@ -137,8 +137,8 @@ export function PropertyModal({
             onClick={() => setViewTab('gallery')}
             className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider transition-colors ${
               viewTab === 'gallery'
-                ? 'bg-[#d4af37] text-[#09090b]'
-                : 'text-[#c4c4cc] hover:text-[#f5f2eb]'
+                ? 'bg-[#b68425] text-[#fffdf9]'
+                : 'text-[#ece6dc] hover:text-white'
             }`}
           >
             <Images className="h-3.5 w-3.5" />
@@ -150,8 +150,8 @@ export function PropertyModal({
             onClick={() => setViewTab('3d')}
             className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider transition-colors ${
               viewTab === '3d'
-                ? 'bg-[#d4af37] text-[#09090b]'
-                : 'text-[#c4c4cc] hover:text-[#f5f2eb]'
+                ? 'bg-[#b68425] text-[#fffdf9]'
+                : 'text-[#ece6dc] hover:text-white'
             }`}
           >
             <Box className="h-3.5 w-3.5" />
@@ -164,13 +164,19 @@ export function PropertyModal({
           type="button"
           onClick={onClose}
           aria-label="Close property details"
-          className="absolute right-4 top-4 z-20 flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-white/15 bg-[#09090b]/80 text-[#f5f2eb] backdrop-blur-md transition-colors hover:border-[#d4af37] hover:text-[#d4af37]"
+          className="absolute right-4 top-4 z-20 flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-white/25 bg-[#1c1713]/75 text-[#fffdf9] backdrop-blur-md transition-colors hover:border-[#ebd38d] hover:text-[#ebd38d]"
         >
           <X className="h-5 w-5" />
         </button>
 
         {/* Visual Showcase Stage */}
-        <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#09090b]">
+        <div
+          className={`relative aspect-[16/9] w-full overflow-hidden ${
+            viewTab === '3d'
+              ? 'bg-gradient-to-b from-[#ebe1cf] via-[#f6f0e4] to-[#e7dbc6]'
+              : 'bg-[#efe8dc]'
+          }`}
+        >
           {viewTab === 'photo' && (
             <img
               src={displayProp.image}
@@ -253,13 +259,13 @@ export function PropertyModal({
         </div>
 
         {/* Project Gallery Strip */}
-        <div className="border-b border-white/10 bg-[#0d0d12] px-6 py-4 sm:px-8">
+        <div className="border-b border-[#1c1713]/10 bg-[#f5efe4] px-6 py-4 sm:px-8">
           <div className="mb-2.5 flex items-center justify-between">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#d4af37]">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9a6b16]">
               Residence Gallery ({galleryImages.length})
             </span>
             {loadingGallery && (
-              <span className="text-[11px] text-[#71717a]">Syncing gallery...</span>
+              <span className="text-[11px] text-[#7a6d5e]">Syncing gallery...</span>
             )}
           </div>
           <div className="flex items-center gap-3 overflow-x-auto pb-1">
@@ -275,8 +281,8 @@ export function PropertyModal({
                   }}
                   className={`group relative h-16 w-24 shrink-0 overflow-hidden rounded-lg border transition-all ${
                     active
-                      ? 'border-[#d4af37] ring-2 ring-[#d4af37]/40'
-                      : 'border-white/15 opacity-75 hover:opacity-100'
+                      ? 'border-[#b68425] ring-2 ring-[#b68425]/40'
+                      : 'border-[#1c1713]/15 opacity-80 hover:opacity-100'
                   }`}
                   title={img.caption}
                 >
@@ -292,95 +298,95 @@ export function PropertyModal({
         </div>
 
         {/* Details Body */}
-        <div className="space-y-8 p-6 sm:p-8">
-          <div className="grid grid-cols-2 gap-4 rounded-xl border border-white/10 bg-[#09090b]/70 p-4 sm:grid-cols-5">
+        <div className="space-y-6 p-6 sm:p-8">
+          <div className="grid grid-cols-2 gap-4 rounded-xl border border-[#1c1713]/10 bg-[#f7f3eb] p-4 sm:grid-cols-5">
             <div className="flex flex-col gap-1">
-              <span className="flex items-center gap-1.5 text-[10px] uppercase tracking-widest text-[#71717a]">
-                <BedDouble className="h-3.5 w-3.5 text-[#d4af37]" /> Bedrooms
+              <span className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-widest text-[#7a6d5e]">
+                <BedDouble className="h-3.5 w-3.5 text-[#b68425]" /> Bedrooms
               </span>
-              <span className="text-sm font-semibold text-[#f5f2eb] tabular-nums">
+              <span className="text-sm font-semibold text-[#1c1713] tabular-nums">
                 {displayProp.beds} Suites
               </span>
             </div>
 
             <div className="flex flex-col gap-1">
-              <span className="flex items-center gap-1.5 text-[10px] uppercase tracking-widest text-[#71717a]">
-                <Bath className="h-3.5 w-3.5 text-[#d4af37]" /> Bathrooms
+              <span className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-widest text-[#7a6d5e]">
+                <Bath className="h-3.5 w-3.5 text-[#b68425]" /> Bathrooms
               </span>
-              <span className="text-sm font-semibold text-[#f5f2eb] tabular-nums">
+              <span className="text-sm font-semibold text-[#1c1713] tabular-nums">
                 {displayProp.baths} Full
               </span>
             </div>
 
             <div className="flex flex-col gap-1">
-              <span className="flex items-center gap-1.5 text-[10px] uppercase tracking-widest text-[#71717a]">
-                <Maximize2 className="h-3.5 w-3.5 text-[#d4af37]" /> Interior
+              <span className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-widest text-[#7a6d5e]">
+                <Maximize2 className="h-3.5 w-3.5 text-[#b68425]" /> Interior
               </span>
-              <span className="text-sm font-semibold text-[#f5f2eb] tabular-nums">
+              <span className="text-sm font-semibold text-[#1c1713] tabular-nums">
                 {displayProp.areaSqFt} Sq.Ft.
               </span>
             </div>
 
             <div className="flex flex-col gap-1">
-              <span className="flex items-center gap-1.5 text-[10px] uppercase tracking-widest text-[#71717a]">
-                <Building2 className="h-3.5 w-3.5 text-[#d4af37]" /> Architect
+              <span className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-widest text-[#7a6d5e]">
+                <Building2 className="h-3.5 w-3.5 text-[#b68425]" /> Architect
               </span>
-              <span className="truncate text-sm font-semibold text-[#f5f2eb]">
+              <span className="truncate text-sm font-semibold text-[#1c1713]">
                 {displayProp.architect}
               </span>
             </div>
 
             <div className="flex flex-col gap-1">
-              <span className="flex items-center gap-1.5 text-[10px] uppercase tracking-widest text-[#71717a]">
-                <Calendar className="h-3.5 w-3.5 text-[#d4af37]" /> Completed
+              <span className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-widest text-[#7a6d5e]">
+                <Calendar className="h-3.5 w-3.5 text-[#b68425]" /> Completed
               </span>
-              <span className="text-sm font-semibold text-[#f5f2eb] tabular-nums">
+              <span className="text-sm font-semibold text-[#1c1713] tabular-nums">
                 {displayProp.year}
               </span>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
-            <div className="space-y-3 md:col-span-6">
-              <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#d4af37]">
+          <div className="grid grid-cols-1 gap-7 md:grid-cols-12">
+            <div className="space-y-2.5 md:col-span-6">
+              <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#9a6b16]">
                 Architectural Narrative
               </h4>
-              <p className="text-sm leading-relaxed text-[#c4c4cc] sm:text-base">
+              <p className="text-sm leading-relaxed text-[#574d42] sm:text-base">
                 {displayProp.description}
               </p>
             </div>
 
-            <div className="space-y-3 md:col-span-6">
-              <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#d4af37]">
+            <div className="space-y-2.5 md:col-span-6">
+              <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#9a6b16]">
                 Signature Specifications
               </h4>
               {displayProp.highlights.length > 0 ? (
-                <ul className="space-y-2.5">
+                <ul className="space-y-2">
                   {displayProp.highlights.map((item) => (
                     <li
                       key={item}
-                      className="flex items-start gap-2.5 text-sm text-[#e4e4e7]"
+                      className="flex items-start gap-2.5 text-sm text-[#1c1713]"
                     >
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#d4af37]" />
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#b68425]" />
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
               ) : (
-                <p className="text-sm text-[#a1a1aa]">{displayProp.subtitle}</p>
+                <p className="text-sm text-[#574d42]">{displayProp.subtitle}</p>
               )}
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6">
-            <p className="text-xs text-[#71717a]">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#1c1713]/10 pt-5">
+            <p className="text-xs text-[#6d6153]">
               Private floorplans, engineering dossiers, and discreet viewings available
               upon qualification.
             </p>
             <button
               type="button"
               onClick={() => onRequestDossier(displayProp.title)}
-              className="btn-sweep btn-sweep-gold inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#d4af37] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#09090b]"
+              className="btn-sweep btn-sweep-gold inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#b68425] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#fffdf9]"
             >
               <span>Request Private Dossier</span>
               <ArrowUpRight className="h-4 w-4" />

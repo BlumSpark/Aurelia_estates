@@ -66,22 +66,22 @@ export function FeaturedProperties({
   return (
     <section
       id="properties"
-      className="relative border-t border-white/10 bg-[#0b0b0f] py-20 sm:py-24 lg:py-32"
+      className="relative border-t border-[#1c1713]/10 bg-[#f7f3eb] py-12 sm:py-16 lg:py-20"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
         {/* Aligned Section Header with Heading Parallax + Filter Chips */}
-        <div className="mb-12 flex flex-col justify-between gap-8 lg:mb-14 lg:flex-row lg:items-end">
-          <div data-heading-parallax className="max-w-2xl space-y-4">
+        <div className="mb-8 flex flex-col justify-between gap-6 lg:mb-10 lg:flex-row lg:items-end">
+          <div data-heading-parallax className="max-w-2xl space-y-3">
             <div className="inline-flex items-center gap-3">
-              <span className="h-[1px] w-8 bg-[#d4af37]" />
-              <span className="text-xs font-semibold uppercase tracking-[0.24em] text-[#d4af37]">
+              <span className="h-[1px] w-8 bg-[#b68425]" />
+              <span className="text-xs font-semibold uppercase tracking-[0.24em] text-[#9a6b16]">
                 Featured Residences
               </span>
             </div>
-            <h2 className="font-serif-display text-4xl font-medium leading-[1.08] tracking-tight text-[#f5f2eb] sm:text-5xl">
-              Curated Architectural <span className="italic text-[#ebd38d]">Portfolio</span>
+            <h2 className="font-serif-display text-4xl font-medium leading-[1.08] tracking-tight text-[#1c1713] sm:text-5xl">
+              Curated Architectural <span className="italic text-[#9a6b16]">Portfolio</span>
             </h2>
-            <p className="text-base leading-relaxed text-[#a1a1aa]">
+            <p className="text-base leading-relaxed text-[#574d42]">
               Explore curated residences across India’s premier coastlines, skylines, and
               mountain ridges, or open any dossier for architectural specs and 3D models.
             </p>
@@ -101,10 +101,10 @@ export function FeaturedProperties({
                   role="tab"
                   aria-selected={active}
                   onClick={() => handleSelectCategory(category)}
-                  className={`min-h-[44px] rounded-full px-4 py-2 text-xs font-semibold tracking-wider transition-all duration-300 ${
+                  className={`min-h-[42px] rounded-full px-4 py-2 text-xs font-semibold tracking-wider transition-all duration-300 ${
                     active
-                      ? 'bg-[#d4af37] text-[#09090b] shadow-sm'
-                      : 'text-[#a1a1aa] hover:text-[#f5f2eb]'
+                      ? 'bg-[#b68425] text-[#fffdf9] shadow-sm'
+                      : 'text-[#574d42] hover:text-[#1c1713]'
                   }`}
                 >
                   {category}
@@ -117,7 +117,7 @@ export function FeaturedProperties({
         {/* Balanced 3-Column Grid with Staggered Batch Entrance + hidden attribute filtering */}
         <div
           ref={gridRef}
-          className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3 lg:gap-8"
+          className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-7"
         >
           {projects.map((property) => {
             const isHidden =

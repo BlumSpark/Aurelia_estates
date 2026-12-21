@@ -42,12 +42,12 @@ export function PropertyPreview3D({ category }: PropertyPreview3DProps) {
       return m;
     };
 
-    scene.add(new THREE.AmbientLight(0x3b4054, 1.3));
-    const key = new THREE.DirectionalLight(0xffdfb3, 2.6);
+    scene.add(new THREE.AmbientLight(0xf6efe2, 1.55));
+    const key = new THREE.DirectionalLight(0xffe9c7, 2.7);
     key.position.set(6, 9, 6);
     scene.add(key);
 
-    const rim = new THREE.DirectionalLight(0x6988d4, 1.5);
+    const rim = new THREE.DirectionalLight(0x9cb9e0, 1.45);
     rim.position.set(-7, 4, -5);
     scene.add(rim);
 
@@ -243,7 +243,7 @@ export function PropertyPreview3D({ category }: PropertyPreview3DProps) {
   return (
     <div
       ref={containerRef}
-      className="h-full w-full touch-pan-y cursor-grab bg-gradient-to-b from-[#13131c] to-[#09090b] active:cursor-grabbing"
+      className="h-full w-full touch-pan-y cursor-grab bg-gradient-to-b from-[#ebe1cf] to-[#f7f2e8] active:cursor-grabbing"
       aria-label={`Interactive 3D architectural maquette for ${category}`}
     />
   );

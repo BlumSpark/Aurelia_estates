@@ -49,27 +49,27 @@ export function Navbar({
         style={
           scrolled
             ? {
-                backgroundColor: 'rgba(9, 9, 11, 0.78)',
+                backgroundColor: 'rgba(247, 243, 235, 0.88)',
                 backdropFilter: 'blur(14px)',
                 WebkitBackdropFilter: 'blur(14px)',
               }
-            : { backgroundColor: 'transparent' }
+            : { backgroundColor: 'rgba(247, 243, 235, 0.35)' }
         }
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
           scrolled
-            ? 'border-b border-white/10 py-3 shadow-[0_12px_40px_rgba(0,0,0,0.45)]'
-            : 'py-4 sm:py-5'
+            ? 'border-b border-[#1c1713]/10 py-2.5 shadow-[0_10px_30px_rgba(28,23,19,0.08)]'
+            : 'py-3 sm:py-4'
         }`}
       >
         {/* 2px Accent Scroll Progress Bar */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-white/5">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-[#1c1713]/8">
           <div
-            className="h-full bg-gradient-to-r from-[#d4af37]/50 via-[#ebd38d] to-[#d4af37] transition-[width] duration-150 ease-out"
+            className="h-full bg-gradient-to-r from-[#b68425]/60 via-[#d4a64a] to-[#9a6b16] transition-[width] duration-150 ease-out"
             style={{ width: `${Math.min(100, Math.max(0, scrollProgress * 100))}%` }}
           />
         </div>
 
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-8 lg:px-12">
+        <div className="mx-auto flex max-w-[1380px] items-center justify-between px-4 sm:px-6 lg:px-10">
           {/* Brand Crest */}
           <a
             href="#hero"
@@ -79,11 +79,11 @@ export function Navbar({
             }}
             className="group flex min-h-[44px] items-center gap-3 text-left focus:outline-none"
           >
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#d4af37]/40 bg-[#111116]/90 transition-colors duration-300 group-hover:border-[#d4af37]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#b68425]/45 bg-[#fffdf9]/90 shadow-sm transition-colors duration-300 group-hover:border-[#b68425]">
               <svg
                 viewBox="0 0 32 32"
                 fill="none"
-                className="h-5 w-5 text-[#d4af37] transition-transform duration-500 group-hover:scale-110"
+                className="h-5 w-5 text-[#9a6b16] transition-transform duration-500 group-hover:scale-110"
                 aria-hidden="true"
               >
                 <path
@@ -102,17 +102,17 @@ export function Navbar({
               </svg>
             </div>
             <div className="leading-none">
-              <span className="font-serif-display block text-xl font-semibold tracking-[0.16em] text-[#f5f2eb]">
+              <span className="font-serif-display block text-xl font-semibold tracking-[0.16em] text-[#1c1713]">
                 AURELIA
               </span>
-              <span className="mt-0.5 block text-[10px] font-medium tracking-[0.34em] text-[#d4af37]">
+              <span className="mt-0.5 block text-[10px] font-semibold tracking-[0.34em] text-[#9a6b16]">
                 ESTATES
               </span>
             </div>
           </a>
 
           {/* Desktop Navigation with Link Hover + Smooth Anchor Scroll */}
-          <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary Navigation">
+          <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary Navigation">
             {NAV_LINKS.map((item) => {
               const isActive = activeSection === item.id;
               return (
@@ -123,8 +123,8 @@ export function Navbar({
                     e.preventDefault();
                     handleNav(item.id);
                   }}
-                  className={`link-hover min-h-[44px] text-xs font-medium uppercase tracking-[0.16em] ${
-                    isActive ? 'is-active text-[#ebd38d]' : 'text-[#c4c4cc]'
+                  className={`link-hover min-h-[44px] text-xs font-semibold uppercase tracking-[0.16em] ${
+                    isActive ? 'is-active text-[#9a6b16]' : 'text-[#443b31]'
                   }`}
                 >
                   {item.label}
@@ -138,9 +138,9 @@ export function Navbar({
             <button
               type="button"
               onClick={onOpenCms}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#e4e4e7] transition-colors hover:border-[#d4af37]/60 hover:text-[#ebd38d]"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#1c1713]/15 bg-[#fffdf9]/85 px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#1c1713] shadow-sm transition-colors hover:border-[#b68425] hover:text-[#9a6b16]"
             >
-              <Database className="h-3.5 w-3.5 text-[#d4af37]" />
+              <Database className="h-3.5 w-3.5 text-[#b68425]" />
               <span className="hidden md:inline">CMS</span>
             </button>
 
@@ -151,7 +151,7 @@ export function Navbar({
                 e.preventDefault();
                 handleNav('contact');
               }}
-              className="btn-sweep hidden min-h-[44px] items-center gap-2 rounded-full border border-[#d4af37]/55 bg-[#d4af37]/10 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#ebd38d] sm:inline-flex"
+              className="btn-sweep hidden min-h-[44px] items-center gap-2 rounded-full border border-[#b68425] bg-[#fffdf9]/90 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#9a6b16] shadow-sm sm:inline-flex"
             >
               <span>Private Viewing</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -162,7 +162,7 @@ export function Navbar({
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileOpen}
-              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-white/15 bg-white/5 text-[#f5f2eb] transition-colors hover:border-[#d4af37]/60 lg:hidden"
+              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-[#1c1713]/15 bg-[#fffdf9]/90 text-[#1c1713] transition-colors hover:border-[#b68425] lg:hidden"
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -172,12 +172,12 @@ export function Navbar({
 
       {/* Mobile Glassmorphic Drawer */}
       <div
-        className={`fixed inset-0 z-40 bg-[#09090b]/95 backdrop-blur-2xl transition-all duration-300 lg:hidden ${
+        className={`fixed inset-0 z-40 bg-[#f7f3eb]/96 backdrop-blur-2xl transition-all duration-300 lg:hidden ${
           mobileOpen ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
         }`}
       >
-        <div className="flex h-full flex-col justify-between px-5 pb-10 pt-28">
-          <nav className="flex flex-col gap-2" aria-label="Mobile Navigation">
+        <div className="flex h-full flex-col justify-between px-5 pb-10 pt-24">
+          <nav className="flex flex-col gap-1.5" aria-label="Mobile Navigation">
             {NAV_LINKS.map((item, idx) => {
               const isActive = activeSection === item.id;
               return (
@@ -188,14 +188,14 @@ export function Navbar({
                     e.preventDefault();
                     handleNav(item.id);
                   }}
-                  className={`flex min-h-[52px] items-center justify-between border-b border-white/10 py-3 text-left transition-colors ${
-                    isActive ? 'text-[#d4af37]' : 'text-[#f5f2eb]'
+                  className={`flex min-h-[52px] items-center justify-between border-b border-[#1c1713]/10 py-3 text-left transition-colors ${
+                    isActive ? 'text-[#9a6b16]' : 'text-[#1c1713]'
                   }`}
                 >
                   <span className="font-serif-display text-3xl font-medium tracking-wide">
                     {item.label}
                   </span>
-                  <span className="text-xs font-medium tracking-[0.2em] text-[#a1a1aa] tabular-nums">
+                  <span className="text-xs font-medium tracking-[0.2em] text-[#7a6d5e] tabular-nums">
                     0{idx + 1}
                   </span>
                 </a>
@@ -210,7 +210,7 @@ export function Navbar({
                 setMobileOpen(false);
                 onOpenCms();
               }}
-              className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full border border-[#d4af37]/45 bg-[#111116] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#ebd38d]"
+              className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full border border-[#b68425]/45 bg-[#fffdf9] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#9a6b16]"
             >
               <Database className="h-4 w-4" />
               <span>Open CMS Studio</span>
@@ -218,12 +218,12 @@ export function Navbar({
             <button
               type="button"
               onClick={() => handleNav('contact')}
-              className="btn-sweep btn-sweep-gold flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#d4af37] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#09090b]"
+              className="btn-sweep btn-sweep-gold flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#b68425] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#fffdf9]"
             >
               <span>Schedule Private Consultation</span>
               <ArrowUpRight className="h-4 w-4" />
             </button>
-            <p className="text-center text-xs tracking-widest text-[#71717a] uppercase">
+            <p className="text-center text-xs tracking-widest text-[#7a6d5e] uppercase">
               Mumbai · New Delhi · Bengaluru
             </p>
           </div>

@@ -286,30 +286,30 @@ export function CmsDrawer({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-[#09090b]/80 backdrop-blur-xl"
+      className="fixed inset-0 z-50 flex justify-end bg-[#1c1713]/70 backdrop-blur-xl"
       role="dialog"
       aria-modal="true"
       aria-label="Aurelia Estates Backend CMS Studio"
       onClick={onClose}
     >
       <div
-        className="relative flex h-full w-full max-w-4xl flex-col border-l border-white/15 bg-[#0b0b10] shadow-[-24px_0_90px_rgba(0,0,0,0.75)]"
+        className="relative flex h-full w-full max-w-4xl flex-col border-l border-[#1c1713]/15 bg-[#f7f3eb] shadow-[-24px_0_90px_rgba(28,23,19,0.28)]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* CMS Top Header */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 bg-[#111116] px-5 py-4 sm:px-8">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#1c1713]/10 bg-[#fffdf9] px-5 py-4 sm:px-8">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#d4af37]/40 bg-[#d4af37]/10 text-[#ebd38d]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#b68425]/40 bg-[#fbf4e4] text-[#9a6b16]">
               <Database className="h-5 w-5" />
             </div>
             <div>
-              <h2 className="font-serif-display text-2xl font-medium text-[#f5f2eb]">
+              <h2 className="font-serif-display text-2xl font-medium text-[#1c1713]">
                 Aurelia CMS Studio
               </h2>
-              <div className="flex items-center gap-2 text-[11px] text-[#a1a1aa]">
+              <div className="flex items-center gap-2 text-[11px] text-[#574d42]">
                 <span
                   className={`inline-block h-2 w-2 rounded-full ${
-                    backendOnline ? 'bg-emerald-400' : 'bg-amber-400'
+                    backendOnline ? 'bg-emerald-500' : 'bg-amber-500'
                   }`}
                 />
                 <span>
@@ -326,21 +326,21 @@ export function CmsDrawer({
             type="button"
             onClick={onClose}
             aria-label="Close CMS Studio"
-            className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-white/15 bg-[#09090b] text-[#f5f2eb] transition-colors hover:border-[#d4af37] hover:text-[#d4af37]"
+            className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-[#1c1713]/15 bg-[#f5efe4] text-[#1c1713] transition-colors hover:border-[#b68425] hover:text-[#9a6b16]"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
         {/* Navigation Tabs */}
-        <div className="flex items-center gap-2 border-b border-white/10 bg-[#0d0d13] px-5 py-3 sm:px-8">
+        <div className="flex items-center gap-2 border-b border-[#1c1713]/10 bg-[#efe8dc] px-5 py-3 sm:px-8">
           <button
             type="button"
             onClick={() => setTab('projects')}
             className={`inline-flex min-h-[42px] items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-all ${
               tab === 'projects'
-                ? 'bg-[#d4af37] text-[#09090b]'
-                : 'border border-white/10 text-[#c4c4cc] hover:border-white/25'
+                ? 'bg-[#b68425] text-[#fffdf9]'
+                : 'border border-[#1c1713]/15 bg-[#fffdf9]/80 text-[#574d42] hover:border-[#b68425]/45'
             }`}
           >
             <Building2 className="h-4 w-4" />
@@ -352,8 +352,8 @@ export function CmsDrawer({
             onClick={() => setTab('gallery')}
             className={`inline-flex min-h-[42px] items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-all ${
               tab === 'gallery'
-                ? 'bg-[#d4af37] text-[#09090b]'
-                : 'border border-white/10 text-[#c4c4cc] hover:border-white/25'
+                ? 'bg-[#b68425] text-[#fffdf9]'
+                : 'border border-[#1c1713]/15 bg-[#fffdf9]/80 text-[#574d42] hover:border-[#b68425]/45'
             }`}
           >
             <Images className="h-4 w-4" />
@@ -373,10 +373,10 @@ export function CmsDrawer({
             <div className="space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <h3 className="font-serif-display text-2xl font-medium text-[#f5f2eb]">
+                  <h3 className="font-serif-display text-2xl font-medium text-[#1c1713]">
                     Completed Projects Management
                   </h3>
-                  <p className="text-xs text-[#a1a1aa]">
+                  <p className="text-xs text-[#574d42]">
                     Add, edit, or delete completed residences displayed dynamically on the
                     homepage.
                   </p>
@@ -384,7 +384,7 @@ export function CmsDrawer({
                 <button
                   type="button"
                   onClick={startNewProject}
-                  className="btn-sweep btn-sweep-gold inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#d4af37] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#09090b]"
+                  className="btn-sweep btn-sweep-gold inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#b68425] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#fffdf9]"
                 >
                   <Plus className="h-4 w-4" />
                   <span>Add Project</span>
@@ -395,8 +395,8 @@ export function CmsDrawer({
                 <div
                   className={`flex items-center gap-2 rounded-xl border px-4 py-3 text-xs font-medium ${
                     projectMsg.type === 'ok'
-                      ? 'border-emerald-500/35 bg-emerald-500/10 text-emerald-300'
-                      : 'border-red-500/35 bg-red-500/10 text-red-300'
+                      ? 'border-emerald-600/35 bg-emerald-50 text-emerald-800'
+                      : 'border-red-600/35 bg-red-50 text-red-800'
                   }`}
                 >
                   <CheckCircle2 className="h-4 w-4 shrink-0" />
@@ -407,16 +407,16 @@ export function CmsDrawer({
               {showProjectForm && (
                 <form
                   onSubmit={handleSaveProject}
-                  className="space-y-4 rounded-2xl border border-[#d4af37]/35 bg-[#111116] p-5 sm:p-6"
+                  className="space-y-4 rounded-2xl border border-[#b68425]/35 bg-[#fffdf9] p-5 shadow-sm sm:p-6"
                 >
-                  <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                    <h4 className="font-serif-display text-xl font-medium text-[#ebd38d]">
+                  <div className="flex items-center justify-between border-b border-[#1c1713]/10 pb-3">
+                    <h4 className="font-serif-display text-xl font-medium text-[#9a6b16]">
                       {editingId ? 'Edit Completed Project' : 'Add New Completed Project'}
                     </h4>
                     <button
                       type="button"
                       onClick={() => setShowProjectForm(false)}
-                      className="text-xs text-[#a1a1aa] hover:text-[#f5f2eb]"
+                      className="text-xs font-medium text-[#574d42] hover:text-[#1c1713]"
                     >
                       Cancel
                     </button>
@@ -424,7 +424,7 @@ export function CmsDrawer({
 
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
-                      <label className="mb-1 block text-[11px] uppercase tracking-wider text-[#a1a1aa]">
+                      <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-[#574d42]">
                         Project Title *
                       </label>
                       <input
@@ -433,12 +433,12 @@ export function CmsDrawer({
                         value={form.title}
                         onChange={(e) => setForm({ ...form, title: e.target.value })}
                         placeholder="Chalet Monolith"
-                        className="w-full rounded-xl border border-white/12 bg-[#09090b] px-3.5 py-2.5 text-sm text-[#f5f2eb] focus:border-[#d4af37] focus:outline-none"
+                        className="w-full rounded-xl border border-[#1c1713]/15 bg-[#f7f3eb] px-3.5 py-2.5 text-sm text-[#1c1713] focus:border-[#b68425] focus:bg-[#fffdf9] focus:outline-none"
                       />
                     </div>
 
                     <div>
-                      <label className="mb-1 block text-[11px] uppercase tracking-wider text-[#a1a1aa]">
+                      <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-[#574d42]">
                         Project Subtitle *
                       </label>
                       <input
@@ -447,12 +447,12 @@ export function CmsDrawer({
                         value={form.subtitle}
                         onChange={(e) => setForm({ ...form, subtitle: e.target.value })}
                         placeholder="Charred Deodar Cedar & Heated Himalayan Spa"
-                        className="w-full rounded-xl border border-white/12 bg-[#09090b] px-3.5 py-2.5 text-sm text-[#f5f2eb] focus:border-[#d4af37] focus:outline-none"
+                        className="w-full rounded-xl border border-[#1c1713]/15 bg-[#f7f3eb] px-3.5 py-2.5 text-sm text-[#1c1713] focus:border-[#b68425] focus:bg-[#fffdf9] focus:outline-none"
                       />
                     </div>
 
                     <div>
-                      <label className="mb-1 block text-[11px] uppercase tracking-wider text-[#a1a1aa]">
+                      <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-[#574d42]">
                         Category
                       </label>
                       <select
@@ -463,7 +463,7 @@ export function CmsDrawer({
                             category: e.target.value as Exclude<PropertyCategory, 'All'>,
                           })
                         }
-                        className="w-full rounded-xl border border-white/12 bg-[#09090b] px-3.5 py-2.5 text-sm text-[#f5f2eb] focus:border-[#d4af37] focus:outline-none"
+                        className="w-full rounded-xl border border-[#1c1713]/15 bg-[#f7f3eb] px-3.5 py-2.5 text-sm text-[#1c1713] focus:border-[#b68425] focus:bg-[#fffdf9] focus:outline-none"
                       >
                         <option value="Coastal Villa">Coastal Villa</option>
                         <option value="Penthouse">Penthouse</option>
@@ -472,7 +472,7 @@ export function CmsDrawer({
                     </div>
 
                     <div>
-                      <label className="mb-1 block text-[11px] uppercase tracking-wider text-[#a1a1aa]">
+                      <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-[#574d42]">
                         Location *
                       </label>
                       <input
@@ -481,12 +481,12 @@ export function CmsDrawer({
                         value={form.location}
                         onChange={(e) => setForm({ ...form, location: e.target.value })}
                         placeholder="Mashobra, Shimla"
-                        className="w-full rounded-xl border border-white/12 bg-[#09090b] px-3.5 py-2.5 text-sm text-[#f5f2eb] focus:border-[#d4af37] focus:outline-none"
+                        className="w-full rounded-xl border border-[#1c1713]/15 bg-[#f7f3eb] px-3.5 py-2.5 text-sm text-[#1c1713] focus:border-[#b68425] focus:bg-[#fffdf9] focus:outline-none"
                       />
                     </div>
 
                     <div>
-                      <label className="mb-1 block text-[11px] uppercase tracking-wider text-[#a1a1aa]">
+                      <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-[#574d42]">
                         Price *
                       </label>
                       <input
@@ -495,13 +495,13 @@ export function CmsDrawer({
                         value={form.price}
                         onChange={(e) => setForm({ ...form, price: e.target.value })}
                         placeholder="₹54 Cr"
-                        className="w-full rounded-xl border border-white/12 bg-[#09090b] px-3.5 py-2.5 text-sm text-[#f5f2eb] focus:border-[#d4af37] focus:outline-none"
+                        className="w-full rounded-xl border border-[#1c1713]/15 bg-[#f7f3eb] px-3.5 py-2.5 text-sm text-[#1c1713] focus:border-[#b68425] focus:bg-[#fffdf9] focus:outline-none"
                       />
                     </div>
 
                     <div className="grid grid-cols-3 gap-2">
                       <div>
-                        <label className="mb-1 block text-[11px] uppercase tracking-wider text-[#a1a1aa]">
+                        <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-[#574d42]">
                           Year *
                         </label>
                         <input
@@ -510,11 +510,11 @@ export function CmsDrawer({
                           value={form.year}
                           onChange={(e) => setForm({ ...form, year: e.target.value })}
                           placeholder="2026"
-                          className="w-full rounded-xl border border-white/12 bg-[#09090b] px-3 py-2.5 text-sm text-[#f5f2eb] focus:border-[#d4af37] focus:outline-none"
+                          className="w-full rounded-xl border border-[#1c1713]/15 bg-[#f7f3eb] px-3 py-2.5 text-sm text-[#1c1713] focus:border-[#b68425] focus:bg-[#fffdf9] focus:outline-none"
                         />
                       </div>
                       <div>
-                        <label className="mb-1 block text-[11px] uppercase tracking-wider text-[#a1a1aa]">
+                        <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-[#574d42]">
                           Beds *
                         </label>
                         <input
@@ -523,11 +523,11 @@ export function CmsDrawer({
                           required
                           value={form.beds}
                           onChange={(e) => setForm({ ...form, beds: e.target.value })}
-                          className="w-full rounded-xl border border-white/12 bg-[#09090b] px-3 py-2.5 text-sm text-[#f5f2eb] focus:border-[#d4af37] focus:outline-none"
+                          className="w-full rounded-xl border border-[#1c1713]/15 bg-[#f7f3eb] px-3 py-2.5 text-sm text-[#1c1713] focus:border-[#b68425] focus:bg-[#fffdf9] focus:outline-none"
                         />
                       </div>
                       <div>
-                        <label className="mb-1 block text-[11px] uppercase tracking-wider text-[#a1a1aa]">
+                        <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-[#574d42]">
                           Baths *
                         </label>
                         <input
@@ -536,13 +536,13 @@ export function CmsDrawer({
                           required
                           value={form.baths}
                           onChange={(e) => setForm({ ...form, baths: e.target.value })}
-                          className="w-full rounded-xl border border-white/12 bg-[#09090b] px-3 py-2.5 text-sm text-[#f5f2eb] focus:border-[#d4af37] focus:outline-none"
+                          className="w-full rounded-xl border border-[#1c1713]/15 bg-[#f7f3eb] px-3 py-2.5 text-sm text-[#1c1713] focus:border-[#b68425] focus:bg-[#fffdf9] focus:outline-none"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label className="mb-1 block text-[11px] uppercase tracking-wider text-[#a1a1aa]">
+                      <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-[#574d42]">
                         Property Area (Sq.Ft.) *
                       </label>
                       <input
@@ -551,12 +551,12 @@ export function CmsDrawer({
                         value={form.areaSqFt}
                         onChange={(e) => setForm({ ...form, areaSqFt: e.target.value })}
                         placeholder="8,900"
-                        className="w-full rounded-xl border border-white/12 bg-[#09090b] px-3.5 py-2.5 text-sm text-[#f5f2eb] focus:border-[#d4af37] focus:outline-none"
+                        className="w-full rounded-xl border border-[#1c1713]/15 bg-[#f7f3eb] px-3.5 py-2.5 text-sm text-[#1c1713] focus:border-[#b68425] focus:bg-[#fffdf9] focus:outline-none"
                       />
                     </div>
 
                     <div>
-                      <label className="mb-1 block text-[11px] uppercase tracking-wider text-[#a1a1aa]">
+                      <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-[#574d42]">
                         Cover Image URL (or upload below)
                       </label>
                       <input
@@ -564,25 +564,25 @@ export function CmsDrawer({
                         value={form.coverImage}
                         onChange={(e) => setForm({ ...form, coverImage: e.target.value })}
                         placeholder="images/alpine-retreat.jpg"
-                        className="w-full rounded-xl border border-white/12 bg-[#09090b] px-3.5 py-2.5 text-sm text-[#f5f2eb] focus:border-[#d4af37] focus:outline-none"
+                        className="w-full rounded-xl border border-[#1c1713]/15 bg-[#f7f3eb] px-3.5 py-2.5 text-sm text-[#1c1713] focus:border-[#b68425] focus:bg-[#fffdf9] focus:outline-none"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="mb-1 block text-[11px] uppercase tracking-wider text-[#a1a1aa]">
+                    <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-[#574d42]">
                       Upload Cover Image File (Optional)
                     </label>
                     <input
                       type="file"
                       accept="image/jpeg,image/png,image/webp,image/avif"
                       onChange={(e) => setCoverFile(e.target.files?.[0] ?? null)}
-                      className="w-full rounded-xl border border-dashed border-white/20 bg-[#09090b] px-3.5 py-2.5 text-xs text-[#c4c4cc] file:mr-3 file:rounded-full file:border-0 file:bg-[#d4af37] file:px-3 file:py-1 file:text-xs file:font-semibold file:text-[#09090b]"
+                      className="w-full rounded-xl border border-dashed border-[#1c1713]/25 bg-[#f7f3eb] px-3.5 py-2.5 text-xs text-[#574d42] file:mr-3 file:rounded-full file:border-0 file:bg-[#b68425] file:px-3 file:py-1 file:text-xs file:font-semibold file:text-[#fffdf9]"
                     />
                   </div>
 
                   <div>
-                    <label className="mb-1 block text-[11px] uppercase tracking-wider text-[#a1a1aa]">
+                    <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-[#574d42]">
                       Project Description *
                     </label>
                     <textarea
@@ -591,12 +591,12 @@ export function CmsDrawer({
                       value={form.description}
                       onChange={(e) => setForm({ ...form, description: e.target.value })}
                       placeholder="Architectural description..."
-                      className="w-full rounded-xl border border-white/12 bg-[#09090b] px-3.5 py-2.5 text-sm text-[#f5f2eb] focus:border-[#d4af37] focus:outline-none"
+                      className="w-full rounded-xl border border-[#1c1713]/15 bg-[#f7f3eb] px-3.5 py-2.5 text-sm text-[#1c1713] focus:border-[#b68425] focus:bg-[#fffdf9] focus:outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="mb-1 block text-[11px] uppercase tracking-wider text-[#a1a1aa]">
+                    <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-[#574d42]">
                       Key Highlights (one per line)
                     </label>
                     <textarea
@@ -604,14 +604,14 @@ export function CmsDrawer({
                       value={form.highlights}
                       onChange={(e) => setForm({ ...form, highlights: e.target.value })}
                       placeholder="Panoramic Himalayan Views&#10;Geothermal Infinity Hydro-Spa"
-                      className="w-full rounded-xl border border-white/12 bg-[#09090b] px-3.5 py-2.5 text-sm text-[#f5f2eb] focus:border-[#d4af37] focus:outline-none"
+                      className="w-full rounded-xl border border-[#1c1713]/15 bg-[#f7f3eb] px-3.5 py-2.5 text-sm text-[#1c1713] focus:border-[#b68425] focus:bg-[#fffdf9] focus:outline-none"
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={savingProject}
-                    className="btn-sweep btn-sweep-gold inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#d4af37] px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#09090b] disabled:opacity-60"
+                    className="btn-sweep btn-sweep-gold inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#b68425] px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#fffdf9] disabled:opacity-60"
                   >
                     {savingProject ? (
                       <>
@@ -630,25 +630,25 @@ export function CmsDrawer({
                 {projects.map((p) => (
                   <div
                     key={p.id}
-                    className="flex flex-col justify-between gap-4 rounded-xl border border-white/10 bg-[#111116] p-4 sm:flex-row sm:items-center"
+                    className="flex flex-col justify-between gap-4 rounded-xl border border-[#1c1713]/10 bg-[#fffdf9] p-4 shadow-sm sm:flex-row sm:items-center"
                   >
                     <div className="flex items-center gap-4 min-w-0">
                       <img
                         src={p.image}
                         alt={p.title}
-                        className="h-16 w-24 shrink-0 rounded-lg object-cover border border-white/10"
+                        className="h-16 w-24 shrink-0 rounded-lg object-cover border border-[#1c1713]/10"
                       />
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
-                          <h4 className="font-serif-display truncate text-xl font-medium text-[#f5f2eb]">
+                          <h4 className="font-serif-display truncate text-xl font-medium text-[#1c1713]">
                             {p.title}
                           </h4>
-                          <span className="rounded-full border border-[#d4af37]/30 bg-[#d4af37]/10 px-2.5 py-0.5 text-[10px] font-semibold text-[#ebd38d]">
+                          <span className="rounded-full border border-[#b68425]/35 bg-[#fbf4e4] px-2.5 py-0.5 text-[10px] font-semibold text-[#9a6b16]">
                             {p.price}
                           </span>
                         </div>
-                        <p className="truncate text-xs text-[#a1a1aa]">{p.subtitle}</p>
-                        <p className="mt-1 text-[11px] text-[#71717a] tabular-nums">
+                        <p className="truncate text-xs text-[#574d42]">{p.subtitle}</p>
+                        <p className="mt-1 text-[11px] text-[#7a6d5e] tabular-nums">
                           {p.location} · {p.beds} Beds · {p.baths} Baths · {p.areaSqFt} Sq.Ft. ·{' '}
                           {p.year} · {p.gallery?.length ?? 0} Gallery Photos
                         </p>
@@ -662,7 +662,7 @@ export function CmsDrawer({
                           setSelectedProjectId(p.id);
                           setTab('gallery');
                         }}
-                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-white/15 px-3 py-1.5 text-xs font-medium text-[#c4c4cc] hover:border-[#d4af37]/60 hover:text-[#ebd38d]"
+                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#1c1713]/15 bg-[#f7f3eb] px-3 py-1.5 text-xs font-medium text-[#443b31] hover:border-[#b68425] hover:text-[#9a6b16]"
                       >
                         <Images className="h-3.5 w-3.5" />
                         <span>Gallery</span>
@@ -671,7 +671,7 @@ export function CmsDrawer({
                       <button
                         type="button"
                         onClick={() => startEditProject(p)}
-                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-white/15 px-3 py-1.5 text-xs font-medium text-[#ebd38d] hover:border-[#d4af37]"
+                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#1c1713]/15 bg-[#f7f3eb] px-3 py-1.5 text-xs font-medium text-[#9a6b16] hover:border-[#b68425]"
                       >
                         <Pencil className="h-3.5 w-3.5" />
                         <span>Edit</span>
@@ -681,7 +681,7 @@ export function CmsDrawer({
                         type="button"
                         onClick={() => handleDeleteProject(p)}
                         aria-label={`Delete ${p.title}`}
-                        className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg border border-red-500/25 bg-red-500/10 text-red-300 hover:bg-red-500/25"
+                        className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg border border-red-500/25 bg-red-50 text-red-600 hover:bg-red-100"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
@@ -699,23 +699,23 @@ export function CmsDrawer({
             <div className="space-y-6">
               <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
-                  <h3 className="font-serif-display text-2xl font-medium text-[#f5f2eb]">
+                  <h3 className="font-serif-display text-2xl font-medium text-[#1c1713]">
                     Project Gallery Manager
                   </h3>
-                  <p className="text-xs text-[#a1a1aa]">
+                  <p className="text-xs text-[#574d42]">
                     Upload or remove gallery images linked directly to each residence for{' '}
                     <strong>Inspect Residence</strong>.
                   </p>
                 </div>
 
                 <div className="w-full sm:w-72">
-                  <label className="mb-1 block text-[11px] uppercase tracking-wider text-[#d4af37]">
+                  <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-[#9a6b16]">
                     Select Project
                   </label>
                   <select
                     value={selectedProjectId}
                     onChange={(e) => setSelectedProjectId(e.target.value)}
-                    className="w-full rounded-xl border border-white/15 bg-[#111116] px-3.5 py-2.5 text-sm text-[#f5f2eb] focus:border-[#d4af37] focus:outline-none"
+                    className="w-full rounded-xl border border-[#1c1713]/15 bg-[#fffdf9] px-3.5 py-2.5 text-sm text-[#1c1713] focus:border-[#b68425] focus:outline-none"
                   >
                     {projects.map((p) => (
                       <option key={p.id} value={p.id}>
@@ -730,8 +730,8 @@ export function CmsDrawer({
                 <div
                   className={`flex items-center gap-2 rounded-xl border px-4 py-3 text-xs font-medium ${
                     galleryMsg.type === 'ok'
-                      ? 'border-emerald-500/35 bg-emerald-500/10 text-emerald-300'
-                      : 'border-red-500/35 bg-red-500/10 text-red-300'
+                      ? 'border-emerald-600/35 bg-emerald-50 text-emerald-800'
+                      : 'border-red-600/35 bg-red-50 text-red-800'
                   }`}
                 >
                   <CheckCircle2 className="h-4 w-4 shrink-0" />
@@ -742,11 +742,11 @@ export function CmsDrawer({
               {/* Upload / Add Form */}
               <form
                 onSubmit={handleUploadGallery}
-                className="space-y-4 rounded-2xl border border-white/12 bg-[#111116] p-5"
+                className="space-y-4 rounded-2xl border border-[#1c1713]/12 bg-[#fffdf9] p-5 shadow-sm"
               >
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="mb-1 block text-[11px] uppercase tracking-wider text-[#a1a1aa]">
+                    <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-[#574d42]">
                       Upload Image File(s)
                     </label>
                     <input
@@ -754,12 +754,12 @@ export function CmsDrawer({
                       multiple
                       accept="image/jpeg,image/png,image/webp,image/avif"
                       onChange={(e) => setGalleryFiles(e.target.files)}
-                      className="w-full rounded-xl border border-dashed border-white/20 bg-[#09090b] px-3.5 py-2.5 text-xs text-[#c4c4cc] file:mr-3 file:rounded-full file:border-0 file:bg-[#d4af37] file:px-3 file:py-1 file:text-xs file:font-semibold file:text-[#09090b]"
+                      className="w-full rounded-xl border border-dashed border-[#1c1713]/25 bg-[#f7f3eb] px-3.5 py-2.5 text-xs text-[#574d42] file:mr-3 file:rounded-full file:border-0 file:bg-[#b68425] file:px-3 file:py-1 file:text-xs file:font-semibold file:text-[#fffdf9]"
                     />
                   </div>
 
                   <div>
-                    <label className="mb-1 block text-[11px] uppercase tracking-wider text-[#a1a1aa]">
+                    <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-[#574d42]">
                       Or Paste Image URL
                     </label>
                     <input
@@ -767,14 +767,14 @@ export function CmsDrawer({
                       value={galleryUrl}
                       onChange={(e) => setGalleryUrl(e.target.value)}
                       placeholder="images/coastal-pavilion.jpg"
-                      className="w-full rounded-xl border border-white/12 bg-[#09090b] px-3.5 py-2.5 text-sm text-[#f5f2eb] focus:border-[#d4af37] focus:outline-none"
+                      className="w-full rounded-xl border border-[#1c1713]/15 bg-[#f7f3eb] px-3.5 py-2.5 text-sm text-[#1c1713] focus:border-[#b68425] focus:bg-[#fffdf9] focus:outline-none"
                     />
                   </div>
                 </div>
 
                 <div className="flex flex-wrap items-end gap-4">
                   <div className="flex-1 min-w-[200px]">
-                    <label className="mb-1 block text-[11px] uppercase tracking-wider text-[#a1a1aa]">
+                    <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-[#574d42]">
                       Image Caption (Optional)
                     </label>
                     <input
@@ -782,13 +782,13 @@ export function CmsDrawer({
                       value={galleryCaption}
                       onChange={(e) => setGalleryCaption(e.target.value)}
                       placeholder="Infinity Terrace Sunset View"
-                      className="w-full rounded-xl border border-white/12 bg-[#09090b] px-3.5 py-2.5 text-sm text-[#f5f2eb] focus:border-[#d4af37] focus:outline-none"
+                      className="w-full rounded-xl border border-[#1c1713]/15 bg-[#f7f3eb] px-3.5 py-2.5 text-sm text-[#1c1713] focus:border-[#b68425] focus:bg-[#fffdf9] focus:outline-none"
                     />
                   </div>
 
                   <button
                     type="submit"
-                    className="btn-sweep btn-sweep-gold inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#d4af37] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#09090b]"
+                    className="btn-sweep btn-sweep-gold inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#b68425] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#fffdf9]"
                   >
                     <Upload className="h-4 w-4" />
                     <span>Add to Gallery</span>
@@ -798,12 +798,12 @@ export function CmsDrawer({
 
               {/* Gallery Grid */}
               {loadingGallery ? (
-                <div className="flex items-center justify-center py-12 text-sm text-[#a1a1aa]">
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin text-[#d4af37]" />
+                <div className="flex items-center justify-center py-12 text-sm text-[#574d42]">
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin text-[#b68425]" />
                   <span>Loading project gallery...</span>
                 </div>
               ) : galleryItems.length === 0 ? (
-                <p className="rounded-xl border border-white/10 bg-[#111116] p-8 text-center text-sm text-[#a1a1aa]">
+                <p className="rounded-xl border border-[#1c1713]/10 bg-[#fffdf9] p-8 text-center text-sm text-[#574d42]">
                   No gallery images linked to this project yet. Upload one above.
                 </p>
               ) : (
@@ -811,9 +811,9 @@ export function CmsDrawer({
                   {galleryItems.map((img) => (
                     <div
                       key={img.id}
-                      className="overflow-hidden rounded-xl border border-white/10 bg-[#111116]"
+                      className="overflow-hidden rounded-xl border border-[#1c1713]/10 bg-[#fffdf9] shadow-sm"
                     >
-                      <div className="relative aspect-[16/10] bg-[#09090b]">
+                      <div className="relative aspect-[16/10] bg-[#efe8dc]">
                         <img
                           src={img.imageUrl}
                           alt={img.caption}
@@ -823,16 +823,16 @@ export function CmsDrawer({
                           type="button"
                           onClick={() => handleDeleteGalleryImg(img.id)}
                           aria-label={`Remove ${img.caption}`}
-                          className="absolute right-2.5 top-2.5 flex h-9 w-9 items-center justify-center rounded-full border border-red-500/40 bg-[#09090b]/85 text-red-300 backdrop-blur-md hover:bg-red-500 hover:text-white"
+                          className="absolute right-2.5 top-2.5 flex h-9 w-9 items-center justify-center rounded-full border border-red-500/35 bg-[#fffdf9]/90 text-red-600 shadow-sm backdrop-blur-md hover:bg-red-600 hover:text-white"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
                       </div>
                       <div className="p-3">
-                        <p className="truncate text-xs font-medium text-[#f5f2eb]">
+                        <p className="truncate text-xs font-semibold text-[#1c1713]">
                           {img.caption || 'Gallery Image'}
                         </p>
-                        <p className="mt-0.5 truncate text-[10px] text-[#71717a]">
+                        <p className="mt-0.5 truncate text-[10px] text-[#7a6d5e]">
                           ID #{img.id} · {img.imageUrl}
                         </p>
                       </div>
