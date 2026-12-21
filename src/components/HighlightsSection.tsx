@@ -163,25 +163,25 @@ export function HighlightsSection({ reducedMotion }: HighlightsSectionProps) {
             </div>
 
             <div className="border-t border-[#1c1713]/10 bg-[#fffdf9]/95 p-5 sm:px-6">
-              <div className="flex flex-wrap items-center justify-between gap-4">
-                <div>
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#9a6b16]">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                <div className="min-w-0">
+                  <span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-[#9a6b16]">
                     Zone {activeZone.code} · {activeZone.subtitle}
                   </span>
-                  <h3 className="font-serif-display mt-0.5 text-2xl font-medium text-[#1c1713]">
+                  <h3 className="font-serif-display mt-0.5 text-2xl font-medium leading-tight text-[#1c1713]">
                     {activeZone.title}
                   </h3>
                 </div>
-                <div className="rounded-xl border border-[#b68425]/35 bg-[#fbf4e4] px-4 py-2 text-right">
-                  <span className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-[#7a6d5e]">
+                <div className="flex shrink-0 items-center justify-between gap-3 rounded-xl border border-[#b68425]/35 bg-[#fbf4e4] px-4 py-2.5 text-left sm:min-w-[172px] sm:flex-col sm:items-start sm:justify-center sm:gap-0.5">
+                  <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] leading-tight text-[#7a6d5e]">
                     {activeZone.metricLabel}
                   </span>
-                  <span className="font-serif-display text-xl font-semibold text-[#9a6b16] tabular-nums">
+                  <span className="font-serif-display block whitespace-nowrap text-xl font-semibold leading-tight text-[#9a6b16] tabular-nums">
                     {activeZone.metricValue}
                   </span>
                 </div>
               </div>
-              <p className="mt-2 text-sm leading-relaxed text-[#574d42]">
+              <p className="mt-2.5 text-sm leading-relaxed text-[#574d42]">
                 {activeZone.description}
               </p>
             </div>
@@ -201,13 +201,13 @@ export function HighlightsSection({ reducedMotion }: HighlightsSectionProps) {
                     setActiveZoneId(zone.id);
                     setAutoRotate(false);
                   }}
-                  className={`focus-block group flex min-h-[68px] w-full items-center justify-between gap-4 rounded-xl border p-3.5 text-left sm:p-4 ${
+                  className={`focus-block group flex min-h-[72px] w-full items-center justify-between gap-3 rounded-xl border p-3.5 text-left sm:gap-4 sm:p-4 ${
                     active
                       ? 'on border-[#b68425] bg-[#fffdf9] shadow-[0_10px_28px_rgba(182,132,37,0.14)]'
                       : 'border-[#1c1713]/10 bg-[#faf6ee] hover:border-[#b68425]/45 hover:bg-[#fffdf9]'
                   }`}
                 >
-                  <div className="flex min-w-0 items-center gap-3.5">
+                  <div className="flex min-w-0 flex-1 items-center gap-3 sm:gap-3.5">
                     <span
                       className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border text-xs font-semibold tracking-wider tabular-nums transition-colors ${
                         active
@@ -217,20 +217,26 @@ export function HighlightsSection({ reducedMotion }: HighlightsSectionProps) {
                     >
                       {zone.code}
                     </span>
-                    <div className="min-w-0">
-                      <h4 className="truncate text-sm font-semibold tracking-wide text-[#1c1713] sm:text-base">
+                    <div className="min-w-0 flex-1">
+                      <h4 className="truncate text-sm font-semibold tracking-wide text-[#1c1713] sm:text-[15px]">
                         {zone.title}
                       </h4>
                       <p className="truncate text-xs text-[#574d42]">{zone.subtitle}</p>
                     </div>
                   </div>
 
-                  <div className="shrink-0 text-right">
-                    <span className="block text-xs font-semibold text-[#9a6b16] tabular-nums">
-                      {zone.metricValue}
-                    </span>
-                    <span className="block text-[10px] font-medium uppercase tracking-wider text-[#7a6d5e]">
+                  <div
+                    className={`flex w-[134px] shrink-0 flex-col justify-center rounded-lg border px-2.5 py-1.5 text-left sm:w-[154px] sm:px-3 ${
+                      active
+                        ? 'border-[#b68425]/40 bg-[#fbf4e4]'
+                        : 'border-[#1c1713]/10 bg-[#f3ece0] group-hover:border-[#b68425]/30'
+                    }`}
+                  >
+                    <span className="block whitespace-nowrap text-[9.5px] font-semibold uppercase tracking-[0.08em] leading-tight text-[#7a6d5e]">
                       {zone.metricLabel}
+                    </span>
+                    <span className="mt-0.5 block whitespace-nowrap text-xs font-bold leading-tight text-[#9a6b16] tabular-nums sm:text-[13px]">
+                      {zone.metricValue}
                     </span>
                   </div>
                 </button>
